@@ -1,168 +1,304 @@
 
-// =====================================
+// ============================================
 // DREAMSKETCH - JAVASCRIPT
-// =====================================
+// Web Technologies Lab Task 1
+// ============================================
 
+// 1. TIME-BASED GREETING
 
-// 1. Welcome Alert
+const greeting = document.getElementById("greeting");
 
-window.addEventListener("load", function () {
-    alert("Welcome to Dreamsketch! Dream to Life....");
-});
+const currentHour = new Date().getHours();
 
+if (currentHour < 12) {
+    greeting.textContent = "Good Morning! Dream to Life....";
+} else if (currentHour < 17) {
+    greeting.textContent = "Good Afternoon! Dream to Life....";
+} else {
+    greeting.textContent = "Good Evening! Dream to Life....";
+}
 
-// 2. Time-Based Greeting
+// 2. AUTOMATIC COPYRIGHT YEAR
 
-const tagline = document.querySelector(".header > p");
+const yearElement = document.getElementById("current-year");
 
-const hour = new Date().getHours();
+yearElement.textContent = new Date().getFullYear();
 
-if (tagline) {
-    if (hour < 12) {
-        tagline.textContent = "Good Morning! Dream to Life....";
-    } else if (hour < 17) {
-        tagline.textContent = "Good Afternoon! Dream to Life....";
-    } else {
-        tagline.textContent = "Good Evening! Dream to Life....";
+// 3. PRODUCT ARRAY OF OBJECTS
+
+const products = [
+    {
+        name: "Marker Set",
+        description: "Colourful markers for drawing and creative artwork.",
+        price: 299,
+        image: "Assets/marker set.jpg",
+        category: "Drawing"
+    },
+    {
+        name: "Sketchbook",
+        description: "A perfect sketchbook for your daily artistic ideas.",
+        price: 199,
+        image: "Assets/sketchbooks.jpg",
+        category: "Paper Supplies"
+    },
+    {
+        name: "Art Kit",
+        description: "A complete collection of essential art materials.",
+        price: 499,
+        image: "Assets/kit2.jpg",
+        category: "Art Collection"
+    },
+    {
+        name: "Canvas",
+        description: "Quality canvas for painting and creative projects.",
+        price: 249,
+        image: "Assets/Canvas.jpg",
+        category: "Painting"
+    },
+    {
+        name: "Creative Set",
+        description: "Creative supplies for beginners and artists.",
+        price: 349,
+        image: "Assets/set2.jpg",
+        category: "Art Collection"
+    },
+    {
+        name: "Drawing Set",
+        description: "Drawing essentials to bring your ideas to life.",
+        price: 299,
+        image: "Assets/Set.jpg",
+        category: "Drawing"
+    },
+    {
+        name: "Paint Brushes",
+        description: "Brushes for smooth and detailed painting.",
+        price: 149,
+        image: "Assets/paintbrushes.jpg",
+        category: "Painting"
+    },
+    {
+        name: "Art Stand",
+        description: "A useful stand for displaying and supporting artwork.",
+        price: 399,
+        image: "Assets/stand2.jpg",
+        category: "Accessories"
     }
-}
+];
 
+// 4. GENERATE PRODUCT CARDS USING A LOOP
 
-// 3. Automatic Copyright Year
+const productList = document.getElementById("product-list");
 
-const copyright = document.querySelector(".footer-bottom p");
+function displayProducts(productArray) {
 
-if (copyright) {
-    copyright.textContent =
-        "© " + new Date().getFullYear() +
-        " Dreamsketch. All Rights Reserved.";
-}
+    productList.innerHTML = "";
 
+    productArray.forEach(function (product, index) {
 
-// 4. Product Search
+        const card = document.createElement("article");
 
-const searchInput = document.querySelector(
-    '.topnav input[type="text"]'
-);
+        card.className = "product-card";
 
-const productCards = document.querySelectorAll(".product-card");
+        card.innerHTML = `
+            <img src="${product.image}"
+                 alt="${product.name}"
+                 loading="lazy">
 
-if (searchInput) {
-    searchInput.addEventListener("input", function () {
+            <h3>${product.name}</h3>
 
-        const searchValue = searchInput.value.toLowerCase();
+            <p>${product.description}</p>
 
-        productCards.forEach(function (card) {
+            <div class="rating">
+                ★★★★★
+            </div>
 
-            const productName =
-                card.querySelector("h3").textContent.toLowerCase();
+            <p class="price">₹${product.price}</p>
 
-            const imageName =
-                card.querySelector("img").getAttribute("src").toLowerCase();
+            <button type="button" class="add-cart"
+                    data-index="${index}">
+                Add to Cart
+            </button>
+        `;
 
-            if (
-                productName.includes(searchValue) ||
-                imageName.includes(searchValue)
-            ) {
-                card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
+        productList.appendChild(card);
 
-        });
     });
+
+    document.getElementById("no-products").hidden =
+        productArray.length !== 0;
 }
 
+displayProducts(products);
 
-// 5. Add to Cart Counter
+// 5. ADD TO CART COUNTER
 
 let cartCount = 0;
 
-// Create cart display
+const cartDisplay = document.getElementById("cart-count");
 
-const cartDisplay = document.createElement("span");
+const cartMessage = document.getElementById("cart-message");
 
-cartDisplay.textContent = "Cart: 0";
-cartDisplay.style.cssText =
-    "position:fixed;top:15px;right:15px;" +
-    "background:#271118;color:white;padding:12px;" +
-    "border-radius:5px;z-index:1000;";
+productList.addEventListener("click", function (event) {
 
-document.body.appendChild(cartDisplay);
+    if (event.target.classList.contains("add-cart")) {
 
+        const productIndex = Number(event.target.dataset.index);
 
-productCards.forEach(function (card) {
-
-    const button = card.querySelector("button");
-
-    button.addEventListener("click", function () {
+        const selectedProduct = products[productIndex];
 
         cartCount++;
 
-        cartDisplay.textContent = "Cart: " + cartCount;
+        cartDisplay.textContent = cartCount;
 
-        const name = card.querySelector("h3").textContent;
+        cartMessage.textContent =
+            selectedProduct.name + " added to your cart!";
 
-        alert(name + " added to your cart!");
-
-    });
-
-});
-
-
-// 6. Dark Mode / Light Mode
-
-const themeButton = document.createElement("button");
-
-themeButton.textContent = "Dark Mode";
-
-themeButton.style.cssText =
-    "position:fixed;bottom:25px;left:20px;" +
-    "padding:12px;border:none;border-radius:5px;" +
-    "background:#271118;color:white;cursor:pointer;";
-
-document.body.appendChild(themeButton);
-
-themeButton.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-mode");
-
-    if (document.body.classList.contains("dark-mode")) {
-        themeButton.textContent = "Light Mode";
-    } else {
-        themeButton.textContent = "Dark Mode";
     }
 
 });
 
+// 6. PRODUCT SEARCH
 
-// 7. Back to Top Button
+const searchInput = document.getElementById("product-search");
 
-const topButton = document.createElement("button");
+searchInput.addEventListener("input", function () {
 
-topButton.textContent = "↑";
+    const searchValue = searchInput.value.toLowerCase().trim();
 
-topButton.style.cssText =
-    "display:none;position:fixed;bottom:25px;right:25px;" +
-    "width:45px;height:45px;border:none;border-radius:50%;" +
-    "background:#271118;color:white;font-size:25px;" +
-    "cursor:pointer;z-index:1000;";
+    const filteredProducts = products.filter(function (product) {
 
-document.body.appendChild(topButton);
+        return (
+            product.name.toLowerCase().includes(searchValue) ||
+            product.category.toLowerCase().includes(searchValue) ||
+            product.description.toLowerCase().includes(searchValue)
+        );
 
+    });
+
+    displayProducts(filteredProducts);
+
+});
+
+// 7. DARK AND LIGHT THEME TOGGLE
+
+const themeButton = document.getElementById("theme-toggle");
+
+themeButton.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+
+        themeButton.textContent = "Light Mode";
+
+    } else {
+
+        themeButton.textContent = "Dark Mode";
+
+    }
+
+});
+
+// 8. ENQUIRY FORM VALIDATION
+
+const enquiryForm = document.getElementById("enquiry-form");
+
+enquiryForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customer-name").value.trim();
+
+    const email = document.getElementById("customer-email").value.trim();
+
+    const message = document.getElementById("customer-message").value.trim();
+
+    const nameError = document.getElementById("name-error");
+
+    const emailError = document.getElementById("email-error");
+
+    const messageError = document.getElementById("message-error");
+
+    const successMessage = document.getElementById("form-success");
+
+    // Clear previous messages
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+    successMessage.textContent = "";
+
+    let isValid = true;
+
+    // Name validation: at least 3 characters
+
+    if (name.length < 3) {
+
+        nameError.textContent =
+            "Name must contain at least 3 characters.";
+
+        isValid = false;
+
+    }
+
+    // Email validation
+
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        emailError.textContent =
+            "Please enter a valid email address.";
+
+        isValid = false;
+
+    }
+
+    // Message validation: at least 10 characters
+
+    if (message.length < 10) {
+
+        messageError.textContent =
+            "Message must contain at least 10 characters.";
+
+        isValid = false;
+
+    }
+
+    // Successful validation
+
+    if (isValid) {
+
+        successMessage.textContent =
+            "Thank you, " + name +
+            "! Your enquiry has been validated successfully.";
+
+        enquiryForm.reset();
+
+    }
+
+});
+
+// 9. BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("back-to-top");
 
 window.addEventListener("scroll", function () {
 
     if (window.scrollY > 300) {
-        topButton.style.display = "block";
+
+        backToTop.style.display = "block";
+
     } else {
-        topButton.style.display = "none";
+
+        backToTop.style.display = "none";
+
     }
 
 });
 
-
-topButton.addEventListener("click", function () {
+backToTop.addEventListener("click", function () {
 
     window.scrollTo({
         top: 0,
@@ -171,62 +307,50 @@ topButton.addEventListener("click", function () {
 
 });
 
-
-// 8. Product Array and Objects
-
-const products = [
-    { name: "Marker Set", price: "$5 - $7" },
-    { name: "Sketchbooks", price: "$5 - $7" },
-    { name: "Art Kit", price: "$5 - $7" },
-    { name: "Canvas", price: "$5 - $7" },
-    { name: "Creative Set", price: "$5 - $7" },
-    { name: "Drawing Set", price: "$5 - $7" },
-    { name: "Paint Brushes", price: "$5 - $7" },
-    { name: "Art Stand", price: "$5 - $7" }
-];
-
-
-// Display products in console
-
-products.forEach(function (product) {
-    console.log(
-        "Product: " + product.name +
-        " | Price: " + product.price
-    );
-});
-
-console.log("Total Products: " + products.length);
-
-
-// 9. Confirmation for External Links
+// 10. CONFIRM BEFORE OPENING EXTERNAL LINKS
 
 const externalLinks = document.querySelectorAll(
-    '.footer-section a[href^="http"]'
+    'a[target="_blank"]'
 );
 
 externalLinks.forEach(function (link) {
 
     link.addEventListener("click", function (event) {
 
-        const confirmVisit = confirm(
+        const confirmation = confirm(
             "Do you want to visit " + link.textContent + "?"
         );
 
-        if (!confirmVisit) {
+        if (!confirmation) {
+
             event.preventDefault();
+
         }
 
     });
 
 });
 
+// 11. WELCOME ALERT
 
-// 10. Correct Home Section ID
+window.addEventListener("load", function () {
 
-const homeSection = document.querySelector(
-    'section[id="Home"]'
-);
+    alert("Welcome to Dreamsketch! Dream to Life....");
 
-if (homeSection) {
-    homeSection.id = "home";
-}
+});
+
+// 12. DISPLAY PRODUCT DETAILS IN CONSOLE
+
+console.log("Welcome to Dreamsketch Product Collection");
+
+products.forEach(function (product) {
+
+    console.log(
+        product.name +
+        " | Price: ₹" + product.price +
+        " | Category: " + product.category
+    );
+
+});
+
+console.log("Total Products: " + products.length);
