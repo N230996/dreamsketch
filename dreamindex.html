@@ -1,444 +1,256 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dreamsketch - art essentials to bring your imagination to life.">
+  <title>Dreamsketch | Dream to Life....</title>
 
-    <title>Dreamsketch | Dream to Life</title>
+  <!-- External CSS: main website design -->
+  <link rel="stylesheet" href="style.css">
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="Assets/logo.png">
+  <!-- CDN resource 1: Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <script src="script.js" defer></script>
+  <!-- CDN resource 2: Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Internal CSS: small Lab Task 2 demonstration -->
+  <style>
+    .task-two-note {
+      background: #fff1df;
+      color: #70452e;
+      border-left: 4px solid #bd8058;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 18px auto;
+      max-width: 1100px;
+    }
+  </style>
 </head>
-
 <body>
-
-    <!-- HEADER AND NAVIGATION -->
-
-    <header class="header" id="top">
-
-        <h1>dreamsketch.</h1>
-        <p id="greeting">Dream to Life....</p>
-
-        <nav class="topnav">
-
-            <a href="#home" class="logo">
-                <img src="Assets/logo.png" alt="Dreamsketch Logo">
-            </a>
-
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#products">Products</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#contact">Contact</a>
-
-            <input
-                type="search"
-                id="product-search"
-                placeholder="Search products..."
-                aria-label="Search products"
-            >
-
-            <span class="cart-display">
-                Cart (<span id="cart-count">0</span>)
-            </span>
-
-            <button type="button" id="theme-toggle">
-                Dark Mode
-            </button>
-
-        </nav>
-
-    </header>
-
-    <main>
-
-        <!-- HERO SECTION -->
-
-        <section class="hero" id="home">
-
-            <div class="hero-content">
-
-                <h2>Bring Your Imagination to Life</h2>
-
-                <p>
-                    Discover art essentials that inspire creativity
-                    and turn your dreams into beautiful creations.
-                </p>
-
-                <a href="#products" class="shop-button">
-                    Explore Products
-                </a>
-
-            </div>
-
-            <img
-                src="Assets/kit.jpg"
-                alt="Dreamsketch collection of creative art supplies"
-                class="banner"
-            >
-
-        </section>
-
-        <!-- ABOUT US SECTION -->
-
-        <section id="about" class="about-us">
-
-            <div class="about-container">
-
-                <div class="about-image">
-
-                    <img
-                        src="Assets/Toolkit.jpg"
-                        alt="Art toolkit with creative drawing materials"
-                    >
-
-                </div>
-
-                <div class="about-content">
-
-                    <h2>About Dreamsketch</h2>
-
-                    <h3>Dream to Life....</h3>
-
-                    <p>
-                        Welcome to Dreamsketch, where creativity meets
-                        imagination! We believe every great masterpiece
-                        begins with a dream and a little inspiration.
-                    </p>
-
-                    <p>
-                        Our mission is to make creativity accessible
-                        to everyone by providing quality art supplies
-                        and creative essentials. From sketchbooks and
-                        markers to painting tools and art kits, we bring
-                        everything you need to transform your imagination
-                        into reality.
-                    </p>
-
-                    <h3>Why Choose Dreamsketch?</h3>
-
-                    <ul>
-                        <li>Quality art and drawing materials</li>
-                        <li>Creative products for all skill levels</li>
-                        <li>Affordable prices for art lovers</li>
-                        <li>A wide range of artistic essentials</li>
-                    </ul>
-
-                    <h3>How It Works</h3>
-
-                    <ol>
-                        <li>Explore and choose your favourite products.</li>
-                        <li>Add your selected products to the cart.</li>
-                        <li>Send us an enquiry to place your order.</li>
-                    </ol>
-
-                    <p class="about-tagline">
-                        Keep Creating. Keep Dreaming.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- PRODUCTS SECTION -->
-
-        <section id="products" class="product-section">
-
-            <h2>Our Creative Collection</h2>
-
-            <p class="section-description">
-                Explore our collection of art essentials.
-            </p>
-
-            <p id="cart-message" class="message" aria-live="polite"></p>
-
-            <div class="products" id="product-list">
-
-                <!-- JavaScript generates product cards here -->
-
-            </div>
-
-            <p id="no-products" class="message" hidden>
-                No matching products found.
-            </p>
-
-        </section>
-
-        <!-- PRICING SECTION -->
-
-        <section id="pricing" class="pricing-section">
-
-            <h2>Our Pricing</h2>
-
-            <p class="section-description">
-                Find the right creative essentials for your budget.
-            </p>
-
-            <div class="table-container">
-
-                <table>
-
-                    <caption>
-                        Dreamsketch Product Price Guide
-                    </caption>
-
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Category</th>
-                            <th>Starting Price</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Marker Set</td>
-                            <td>Drawing</td>
-                            <td>₹299</td>
-                        </tr>
-
-                        <tr>
-                            <td>Sketchbook</td>
-                            <td>Paper Supplies</td>
-                            <td>₹199</td>
-                        </tr>
-
-                        <tr>
-                            <td>Art Kit</td>
-                            <td>Art Collection</td>
-                            <td>₹499</td>
-                        </tr>
-
-                        <tr>
-                            <td>Canvas</td>
-                            <td>Painting</td>
-                            <td>₹249</td>
-                        </tr>
-
-                        <tr>
-                            <td>Paint Brushes</td>
-                            <td>Painting</td>
-                            <td>₹149</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <!-- FIND US / MAP SECTION -->
-
-        <section id="find-us" class="find-section">
-
-            <h2>Find Us</h2>
-
-            <p>
-                Explore art supplies and let your creativity begin
-                with Dreamsketch.
-            </p>
-
-            <iframe
-                src="https://www.google.com/maps?q=art%20supplies%20store%20India&output=embed"
-                title="Map showing art supply stores in India"
-                loading="lazy"
-                allowfullscreen
-            ></iframe>
-
-        </section>
-
-        <!-- CONTACT / ENQUIRY FORM -->
-
-        <section id="contact" class="contact-section">
-
-            <h2>Contact Us</h2>
-
-            <p>
-                Have a question or want to know more about our products?
-                Send us an enquiry!
-            </p>
-
-            <form id="enquiry-form" novalidate>
-
-                <div class="form-group">
-
-                    <label for="customer-name">Your Name</label>
-
-                    <input
-                        type="text"
-                        id="customer-name"
-                        name="name"
-                        placeholder="Enter your name"
-                        required
-                    >
-
-                    <small id="name-error" class="error"></small>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="customer-email">Email Address</label>
-
-                    <input
-                        type="email"
-                        id="customer-email"
-                        name="email"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                    <small id="email-error" class="error"></small>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="customer-message">Your Message</label>
-
-                    <textarea
-                        id="customer-message"
-                        name="message"
-                        rows="5"
-                        placeholder="Write your enquiry here..."
-                        required
-                    ></textarea>
-
-                    <small id="message-error" class="error"></small>
-
-                </div>
-
-                <button type="submit" class="submit-button">
-                    Submit Enquiry
-                </button>
-
-                <p id="form-success" class="success" aria-live="polite"></p>
-
-            </form>
-
-            <p class="email-link">
-                Email us:
-                <a href="mailto:your-email@example.com">
-                    your-email@example.com
-                </a>
-            </p>
-
-            <div class="social-links">
-
-                <a href="https://www.instagram.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <a href="https://www.linkedin.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
-                <a href="https://github.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        <div class="footer-container">
-
-            <div class="footer-section">
-
-                <h2>dreamsketch.</h2>
-
-                <p>Dream to Life....</p>
-
-                <p>
-                    Where creativity meets imagination!
-                    Explore art supplies and creative essentials
-                    to bring your artistic dreams to life.
-                </p>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h3>Quick Links</h3>
-
-                <a href="#home">Home</a>
-                <a href="#about">About Us</a>
-                <a href="#products">Products</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#contact">Contact</a>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h3>Customer Support</h3>
-
-                <a href="#contact">Contact Us</a>
-                <a href="#pricing">Product Pricing</a>
-                <a href="#find-us">Find Us</a>
-
-            </div>
-
-            <div class="footer-section">
-
-                <h3>Stay Connected</h3>
-
-                <p>
-                    Follow us for creative inspiration
-                    and exciting updates!
-                </p>
-
-                <a href="https://www.instagram.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    Instagram
-                </a>
-
-                <a href="https://www.linkedin.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
-                <a href="https://github.com/"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-            </div>
-
+  <header class="site-header" id="home">
+    <div class="brand-row">
+      <a class="brand" href="#home" aria-label="Dreamsketch home">
+        <span class="brand-mark"><i class="fa-solid fa-palette"></i></span>
+        <span><strong>dreamsketch</strong><small>Dream to Life....</small></span>
+      </a>
+      <p class="welcome-line" id="greeting">A little creativity goes a long way.</p>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#best-sellers">Best Sellers</a>
+      <a href="#new-arrivals">New Arrivals</a>
+      <a href="#creative-studio">Creative Studio</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <label class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="product-search" placeholder="Search art essentials" aria-label="Search products">
+      </label>
+      <a class="cart-link" href="#best-sellers"><i class="fa-solid fa-bag-shopping"></i> Cart <span id="cart-count">0</span></a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MAKE SOMETHING BEAUTIFUL</p>
+        <h1>Your imagination<br><em>deserves the best.</em></h1>
+        <p>Thoughtful art supplies for sketchers, painters, dreamers and makers. Find everything you need to turn a blank page into something wonderful.</p>
+        <a class="primary-button" href="#best-sellers">Explore the collection <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-art">
+        <img src="Assets/kit.jpg" alt="Creative art supplies arranged on a desk">
+        <span class="hero-sticker">Create<br>without<br>limits <i class="fa-solid fa-star"></i></span>
+      </div>
+    </section>
+
+    <div class="task-two-note">
+      <strong style="color: #ad6848; letter-spacing: 0.4px;">Little reminder:</strong> creativity has no rules. Pick your tools, make a mess and enjoy the process.
+    </div>
+
+    <section class="section" id="best-sellers">
+      <div class="section-heading">
+        <p class="eyebrow">CUSTOMER FAVOURITES</p>
+        <h2>Best Sellers</h2>
+        <p>Our much-loved essentials to get your ideas flowing.</p>
+      </div>
+      <div class="product-grid" id="best-seller-list">
+        <article class="product-card">
+          <img src="Assets/sketchbook.jpg" alt="Hardcover artist sketchbook">
+          <div class="product-info"><span class="product-tag">Bestseller</span><h3>Artist Sketchbook</h3><p class="rating">★★★★★ <span>(4.8)</span></p><p class="price">₹299</p><button class="add-cart" type="button" data-product="Artist Sketchbook">Add to Cart</button></div>
+        </article>
+        <article class="product-card">
+          <img src="Assets/marker set.jpg" alt="Colour pencil set">
+          <div class="product-info"><span class="product-tag">Popular</span><h3>Colour Pencil Set</h3><p class="rating">★★★★★ <span>(4.7)</span></p><p class="price">₹449</p><button class="add-cart" type="button" data-product="Colour Pencil Set">Add to Cart</button></div>
+        </article>
+        <article class="product-card">
+          <img src="Assets/colors.jpg" alt="Watercolour paint kit">
+          <div class="product-info"><span class="product-tag">Bestseller</span><h3>Watercolour Kit</h3><p class="rating">★★★★☆ <span>(4.6)</span></p><p class="price">₹599</p><button class="add-cart" type="button" data-product="Watercolour Kit">Add to Cart</button></div>
+        </article>
+      </div>
+      <p class="search-message" id="search-message" aria-live="polite"></p>
+      <p class="cart-message" id="cart-message" aria-live="polite"></p>
+    </section>
+
+    <section class="section soft-section" id="new-arrivals">
+      <div class="section-heading">
+        <p class="eyebrow">FRESH IN THE STUDIO</p>
+        <h2>New Arrivals</h2>
+        <p>New tools for your next big idea.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="Assets/paintbrushes.jpg" alt="Paint brush collection">
+          <div class="product-info"><span class="product-tag">New</span><h3>Professional Brush Set</h3><p class="rating">★★★★★ <span>(4.9)</span></p><p class="price">₹399</p><button class="add-cart" type="button" data-product="Professional Brush Set">Add to Cart</button></div>
+        </article>
+        <article class="product-card">
+          <img src="Assets/Canvas.jpg" alt="Canvas painting boards">
+          <div class="product-info"><span class="product-tag">New</span><h3>Canvas Board Pack</h3><p class="rating">★★★★☆ <span>(4.5)</span></p><p class="price">₹349</p><button class="add-cart" type="button" data-product="Canvas Board Pack">Add to Cart</button></div>
+        </article>
+        <article class="product-card">
+          <img src="Assets/Toolkit.jpg" alt="Complete art toolkit">
+          <div class="product-info"><span class="product-tag">Just added</span><h3>All-in-One Art Kit</h3><p class="rating">★★★★★ <span>(4.8)</span></p><p class="price">₹799</p><button class="add-cart" type="button" data-product="All-in-One Art Kit">Add to Cart</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="about-image"><img src="Assets/Set.jpg" alt="Artist creating a colourful painting"></div>
+      <div class="about-copy">
+        <p class="eyebrow">OUR STORY</p>
+        <h2>Every masterpiece<br>starts with a dream.</h2>
+        <p>Dreamsketch was created for people who see possibility in every blank page. We bring together practical, inspiring and accessible art essentials so that beginners and experienced creators can enjoy making art.</p>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Carefully selected creative essentials</li>
+          <li><i class="fa-solid fa-check"></i> Tools for every skill level</li>
+          <li><i class="fa-solid fa-check"></i> A little inspiration in every package</li>
+        </ul>
+        <a class="text-link" href="#contact">Say hello <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <section class="section creative-section" id="creative-studio">
+      <div class="section-heading">
+        <p class="eyebrow">WATCH • LISTEN • CREATE</p>
+        <h2>Inside the Creative Studio</h2>
+        <p>Take a short break, get inspired and make something of your own.</p>
+      </div>
+
+      <div class="media-grid">
+        <article class="media-card">
+          <div class="media-heading"><i class="fa-solid fa-music"></i><h3>Studio Background Music</h3></div>
+          <p>Play a calm instrumental track while you explore. Playback starts only when you choose.</p>
+          <audio id="backgroundMusic" controls preload="none">
+            <source src="Assets/O Rangrez Instrumental.mp3" type="audio/mpeg">
+            <source src="Assets/O Rangrez Instrumental.ogg" type="audio/ogg">
+            Your browser does not support the audio element. Please use a modern browser.
+          </audio>
+          <button class="secondary-button" id="musicButton" type="button">Turn Music On</button>
+          <small class="media-hint">Add your royalty-free or self-created track as audio/dreamsketch-theme.mp3.</small>
+        </article>
+
+        <article class="media-card">
+          <div class="media-heading"><i class="fa-solid fa-film"></i><h3>Our Art Process</h3></div>
+          <video controls preload="metadata" poster="images/video-poster.jpg">
+            <source src="https://share.google/75SoXWCodA4AnCSed" type="video/mp4">
+            Your browser does not support the video element. Add a video file at videos/dreamsketch-process.mp4.
+          </video>
+          <small class="media-hint">Use a short video of your artwork, product setup or creative process.</small>
+        </article>
+      </div>
+
+      <article class="media-card youtube-card">
+        <div class="media-heading"><i class="fa-brands fa-youtube"></i><h3>Learn a New Drawing Technique</h3></div>
+        <p>A beginner-friendly drawing lesson to help you practise the basics.</p>
+        <div class="responsive-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/KNSYIDI9Sdw" title="Beginner drawing basics tutorial on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
+        <small class="media-hint">YouTube video: Drawing Class for Beginners by Sketchbook by Abhishek.</small>
+      </article>
+    </section>
 
-        <div class="footer-bottom">
+    <section class="section map-section">
+      <div class="section-heading">
+        <p class="eyebrow">FIND CREATIVE INSPIRATION</p>
+        <h2>Explore Art & Creativity</h2>
+        <p>Discover art supply locations and creative spaces using the embedded map.</p>
+      </div>
+      <div class="responsive-frame map-frame">
+        <iframe src="https://www.google.com/maps?q=art%20supply%20stores%20India&output=embed" title="Map showing art supply stores in India" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
 
-            <p>
-                © <span id="current-year"></span>
-                Dreamsketch. All Rights Reserved.
-            </p>
+    <section class="section contact-section" id="contact">
+      <div class="contact-intro">
+        <p class="eyebrow">LET'S CREATE TOGETHER</p>
+        <h2>Have a question<br>or an idea?</h2>
+        <p>Tell us what you are creating. We would love to hear from you.</p>
+        <p><i class="fa-solid fa-envelope"></i> hello@dreamsketch.example</p>
+        <p><i class="fa-brands fa-instagram"></i> @dreamsketch</p>
+      </div>
+      <form id="enquiry-form" class="contact-form" novalidate>
+        <label for="customer-name">Your name</label>
+        <input type="text" id="customer-name" name="name" placeholder="Enter your name" required>
+        <small class="error" id="name-error"></small>
 
-            <p>Keep Creating. Keep Dreaming.</p>
+        <label for="customer-email">Email address</label>
+        <input type="email" id="customer-email" name="email" placeholder="you@example.com" required>
+        <small class="error" id="email-error"></small>
 
-            <a href="#top">Back to Top ↑</a>
+        <label for="customer-message">Your message</label>
+        <textarea id="customer-message" name="message" rows="4" placeholder="Tell us what is on your mind..." required></textarea>
+        <small class="error" id="message-error"></small>
 
-        </div>
+        <button class="primary-button submit-button" type="submit">Send enquiry <i class="fa-solid fa-paper-plane"></i></button>
+        <p class="form-success" id="form-success" aria-live="polite"></p>
+      </form>
+    </section>
 
-    </footer>
+    <section class="interaction-lab" aria-labelledby="interaction-title">
+      <div>
+        <p class="eyebrow">A LITTLE INTERACTIVE FUN</p>
+        <h2 id="interaction-title">Make this visit yours</h2>
+        <p id="personal-message" aria-live="polite">Ready to add a little creativity to your day?</p>
+      </div>
+      <div class="interaction-buttons">
+        <!-- Inline JavaScript demonstration only; primary interactions are in js/script.js -->
+        <button class="secondary-button" type="button" onclick="alert('Welcome to Dreamsketch! Dream to Life....')">Inline JS: Welcome</button>
+        <!-- Internal JavaScript demonstration -->
+        <button class="secondary-button" type="button" onclick="showInternalMessage()">Internal JS: Say hello</button>
+        <button class="primary-button" id="personalise-button" type="button">Personalise my visit</button>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#home"><span class="brand-mark"><i class="fa-solid fa-palette"></i></span><span><strong>dreamsketch</strong><small>Dream to Life....</small></span></a>
+        <p>Tools, colours and inspiration for every creative journey.</p>
+      </div>
+      <div><h3>Explore</h3><a href="#best-sellers">Best Sellers</a><a href="#new-arrivals">New Arrivals</a><a href="#about">Our Story</a></div>
+      <div><h3>Support</h3><a href="#contact">Contact Us</a><a href="#creative-studio">Creative Studio</a><a href="#home">Back to Top</a></div>
+      <div><h3>Follow Along</h3><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener"><i class="fa-brands fa-pinterest"></i> Pinterest</a></div>
+    </div>
+    <div class="footer-bottom">© <span id="current-year"></span> Dreamsketch. Made for creative minds.</div>
+  </footer>
+
+  <!-- Internal JavaScript demonstration: small helper only -->
+  <script>
+    function showInternalMessage() {
+      document.getElementById("personal-message").textContent =
+        "Thanks for stopping by Dreamsketch. Keep creating!";
+    }
+  </script>
+
+  <!-- External JavaScript: all main website interactions -->
+  <script src="js/script.js" defer></script>
 </body>
 </html>
 
